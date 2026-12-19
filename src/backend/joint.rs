@@ -5,6 +5,7 @@ use crate::backend::types::MeshId;
 use super::types::{Axis, JointType, LinkId, Transform};
 
 // Joint
+#[derive(Debug)]
 pub struct Joint {
     parent: LinkId,
     child: LinkId,
@@ -39,6 +40,7 @@ impl Joint {
 
 
 // Mesh Description
+#[derive(Debug)]
 pub struct MeshDescription {
     id: MeshId,
     mesh: Mesh,

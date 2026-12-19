@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot name="test_robot_name" xmlns:xacro="http://ros.org/wiki/xacro">
+	<!-- MATERIALS -->
+	<material name="mat_default">
+	</material>
+
+	<!-- LINKS -->
+
+	<!-- JOINTS -->
+</robot>

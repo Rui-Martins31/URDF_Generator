@@ -12,7 +12,7 @@ pub enum JointType {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MaterialType {
+pub enum MatType {
     Diffuse,
 }
 

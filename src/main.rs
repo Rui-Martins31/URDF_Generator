@@ -1,8 +1,16 @@
 mod backend;
 
-use backend::scene_loader;
+use crate::backend::robot::RobotModel;
+use crate::backend::material::Mat;
 
 fn main() {
-    let scene_desc = scene_loader::SceneDescriptor::new("example/pile_of_cubes/pile_of_cubes.dae");
-    scene_desc.print_content();
+    let path = "example/pile_of_cubes/pile_of_cubes.dae";
+
+    let mut scene_desc = RobotModel::new(
+        path,
+        String::from("test_robot_name")
+    );
+    scene_desc.add_material(Mat::default());
+    // scene_desc.print_content();
+    scene_desc.export("example/urdf/urdf_export.urdf");
 }
