@@ -1,4 +1,6 @@
+#![allow(dead_code)]
 pub mod scene_loader;
+pub mod _config;
 
 mod joint;
 mod link;

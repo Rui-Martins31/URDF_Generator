@@ -11,11 +11,6 @@ pub enum JointType {
     Prismatic,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MatType {
-    Diffuse,
-}
-
 // PLACEHOLDER
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Transform {
