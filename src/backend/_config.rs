@@ -8,3 +8,6 @@ pub const EXAMPLE_ROBOT_NAME: &str = "robot_name_test";
 
 // Default
 pub const DEFAULT_MAT: &str = "mat_default";
+
+// Errors
+pub const ERROR_FILE_FAILE_TO_WRITE: &str = "Failed to create file";

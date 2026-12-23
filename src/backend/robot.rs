@@ -1,3 +1,4 @@
+use crate::backend::_config;
 use crate::backend::joint::MeshDescription;
 use crate::backend::types::{MeshId, Transform};
 
@@ -9,7 +10,8 @@ use super::material::Mat;
 use super::scene_loader::SceneDescriptor;
 
 use std::fs::File;
-use std::io::Write;
+use std::io::Write as FileWrite;
+use std::fmt::Write as StringWrite;
 
 #[derive(Debug)]
 pub struct RobotModel {
@@ -76,37 +78,29 @@ impl RobotModel {
     // Export
     pub fn export(&self, path: &str) {
         // Load file
-        let mut file = File::create(path).expect("Failed to create file");
+        let mut file = File::create(path).expect(_config::ERROR_FILE_FAILE_TO_WRITE);
 
         // First tag
         let mut _tmp_string = String::new();
-        _tmp_string.push_str("<?xml version=\"1.0\"?>\n");
-        _tmp_string.push_str("<robot name=\"");
-        _tmp_string.push_str(self.name.as_str());
-        _tmp_string.push_str("\" xmlns:xacro=\"http://ros.org/wiki/xacro\">\n");
-        let _tmp_slice       = _tmp_string.as_bytes();
-        let _ = file.write(_tmp_slice).expect("Failed while writing to the file");
+        let _ = writeln!(_tmp_string, "<?xml version=\"1.0\"?>\n<robot name=\"{}\" xmlns:xacro=\"http://ros.org/wiki/xacro\">\n", self.name.as_str());
+        let _ = file.write(_tmp_string.as_bytes()).expect(_config::ERROR_FILE_FAILE_TO_WRITE);
         
         // Mats
-        let _ = file.write(b"\t<!-- MATERIALS -->\n").expect("Failed while writing to the file");
+        let _ = file.write(b"\t<!-- MATERIALS -->\n").expect(_config::ERROR_FILE_FAILE_TO_WRITE);
         for _mat in self.materials.iter() {
-            let _tmp_string = _mat.export();
-            let _tmp_slice   = _tmp_string.as_bytes();
-            let _ = file.write(_tmp_slice).expect("Failed while writing to the file");
+            let _ = file.write(_mat.export().as_bytes()).expect(_config::ERROR_FILE_FAILE_TO_WRITE);
         }
 
 
         // Links
-        let _ = file.write(b"\n\t<!-- LINKS -->\n").expect("Failed while writing to the file");
+        let _ = file.write(b"\n\t<!-- LINKS -->\n").expect(_config::ERROR_FILE_FAILE_TO_WRITE);
 
 
         // Joints
-        let _ = file.write(b"\n\t<!-- JOINTS -->\n").expect("Failed while writing to the file");
+        let _ = file.write(b"\n\t<!-- JOINTS -->\n").expect(_config::ERROR_FILE_FAILE_TO_WRITE);
         
         
         // Last tag
-        let _tmp_string = String::from("</robot>");
-        let _tmp_slice   = _tmp_string.as_bytes();
-        let _ = file.write(_tmp_slice).expect("Failed while writing to the file");
+        let _ = file.write("</robot>".as_bytes()).expect(_config::ERROR_FILE_FAILE_TO_WRITE);
     }
 }
